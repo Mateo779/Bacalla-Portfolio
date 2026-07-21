@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINALS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000;
+        }
+
+        .logo {
+            height: 75px;
+            width: auto;
+            display: block;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #000;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .right {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #fff;
+            font-family: "Share Tech", sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            font-style: normal;
+            transition: 0.4s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav a:hover {
+            color: #9966CC;
+        }
+
+        .nav a.active {
+            color: #9966CC;
+            border-bottom: 2px solid #9966CC;
+        }
+
+        .contact-btn {
+            color: #000;
+            background-color: #fff;
+            border: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: "Share Tech", sans-serif;
+            font-size: 18px;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .contact-btn:hover {
+            background-color: #9966CC;
+            color: #fff;
+        }
+
+        .mypic {
+            display: block;
+            margin: 30px auto;
+            max-width: 100%;
+            height: 500px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #fff;
+            font-family: "Changa One", sans-serif;
+            font-size: 40px;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        /* ---- About section ---- */
+        #about {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 100px auto;
+            margin-bottom: 40px;
+            padding: 0 20px;
+            scroll-margin-top: 100px; /* prevents sticky header covering the section on jump */
+        }
+
+        .about-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .subtxt {
+            color: #fff;
+            font-family: "Roboto", sans-serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .content {
+            color: #ccc;
+            font-family: "Share Tech", sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .about-image {
+            flex-shrink: 0;
+            width: 350px;
+            height: 350px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .skills {
+            display: flex;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 100px auto;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .skill-card {
+            background-color: #111;
+            border: 1px solid #9966CC;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .skill-icon {
+            width: 36px;
+            height: 36px;
+            margin-bottom: 12px;
+        }
+
+        .skill-title {
+            color: #fff;
+            font-family: "Roboto", sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .skills-title {
+            max-width: 1100px;
+            margin: 0 auto 20px auto;
+            padding: 0 20px;
+        }
+
+        .skill-desc {
+            color: #aaa;
+            font-family: "Share Tech", sans-serif;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .resume-section {
+            max-width: 1100px;
+            margin: 0 auto 100px auto;
+            padding: 0 20px;
+        }
+
+        .resume-title {
+            margin-bottom: 20px;
+        }
+
+        .resume-block {
+            margin-bottom: 20px;
+        }
+
+        .resume-heading {
+            color: #9966CC;
+            font-family: "Roboto", sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .resume-item {
+            color: #ccc;
+            font-family: "Share Tech", sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .projects-section {
+            max-width: 1100px;
+            margin: 0 auto 100px auto;
+            padding: 0 20px;
+        }
+
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: #111;
+            border: 1px solid #9966CC;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-title {
+            color: #fff;
+            font-family: "Roboto", sans-serif;
+            font-size: 18px;
+            margin: 15px 20px 8px 20px;
+        }
+
+        .project-desc {
+            color: #aaa;
+            font-family: "Share Tech", sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0 20px 20px 20px;
+        }
+
+        .contact-section {
+            max-width: 1100px;
+            margin: 0 auto 100px auto;
+            padding: 0 20px;
+        }
+
+        .contact-card {
+            background-color: #9966CC;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: left;
+        }
+
+        .contact-card .subtxt {
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            color: #fff;
+            font-family: "Share Tech", sans-serif;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-text {
+            color: #888;
+            font-family: "Share Tech", sans-serif;
+            font-size: 14px;
+        }
+        
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .right {
+                justify-content: center;
+            }
+
+            .intro {
+                font-size: 28px;
+                padding: 0 10px;
+            }
+
+            #about {
+                flex-direction: column;
+                align-items: center;
+                text-align: left;
+            }
+
+            .about-image {
+                width: 100%;
+                height: 280px;
+            }
+
+            
+            
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="images/mylogo.png" alt="Logo" class="logo">
+        <nav class="nav">
+            <a href="#home" data-section="home">Home</a>
+            <a href="#about" data-section="about">About Me</a>
+            <a href="#projects" data-section="projects">Projects</a>
+        </nav>
+        <div class="right">
+            <a href="#contact" class="contact-btn">Contact</a>
+        </div>
+    </header>
+
+    <section id="home">
+        <img src="images/mypic.png" alt="My Picture" class="mypic">
+        <p class="intro">👋 Hello! My name is Mateo Angelo H. Bacalla. I am a 1st year BSIT with specialization in Cybersecurity in FEU Tech.</p>
+    </section>
+
+    <section id="about">
+        <div class="about-text">
+            <h2 class="subtxt">About Me</h2>
+            <p class="content">Hello! I'm Mateo, I was born and raised in Mandaluyong City, Philippines. I'm currently a freshman in FEU Tech. I finished senior high school with my strand as IT in mobile app and web development at STI Global City. I didn't want to continue on pursuing app and web development so I chose cybersecurity because it aligns with my interests and career goals. A fun fact about me is that I love playing competitive sports and video games, I also have fun at basic graphic designing. My goals in life are to become a skilled cybersecurity professional and to balance my personal and professional life.</p>
+        </div>
+        <div class="about-image">
+            <img src="images/star.png" alt="About Me">
+        </div>
+    </section>
+
+    <h2 class="subtxt skills-title">Skills</h2>
+    <div class="skills">
+    <div class="skill-card">
+        <img src="images/code_icon.png" alt="Coding icon" class="skill-icon">
+        <h3 class="skill-title">Basic Coding</h3>
+        <p class="skill-desc">html, css, javascript, c++, java</p>
+    </div>
+
+    <div class="skill-card">
+        <img src="images/design_icon.png" alt="Design icon" class="skill-icon">
+        <h3 class="skill-title">Graphic Designing</h3>
+        <p class="skill-desc">Canva, Basic Photoshop, Figma.</p>
+    </div>
+
+    <div class="skill-card">
+        <img src="images/communication_icon.png" alt="Teamwork icon" class="skill-icon">
+        <h3 class="skill-title">Teamwork</h3>
+        <p class="skill-desc">Collaborates smoothly in group projects and communication.</p>
+    </div>
+    </div>
+
+    <section class="resume-section">
+    <h2 class="subtxt resume-title">Resume</h2>
+
+    <div class="resume-block">
+        <h3 class="resume-heading">Education</h3>
+        <p class="resume-item">BSIT, Cybersecurity — FEU Institute of Technology (2025–Present)</p>
+        <p class="resume-item">Senior High School, ITMAWE — STI Global City (2023-2025)</p>
+        <p class="resume-item">Grade 1 to High School — International Baptist College (2013-2023)</p>
+        <p class="resume-item">Kindergarten — Kiddo Academy (2011-2013)</p>
+    </div>
+
+    <div class="resume-block">
+        <h3 class="resume-heading">Achievements</h3>
+        <p class="resume-item">Grade 8 - with Honors</p>
+        <p class="resume-item">Grade 9 - with Honors</p>
+        <p class="resume-item">Grade 11 Men's Volleyball Team - APSA TAPAT 3rd Placer</p>
+        <p class="resume-item">Grender Advocacy Campaign - Participant</p>
+        <p class="resume-item">Acts of love - Volunteer</p>
+
+    </div>
+</section>
+
+    <section id="projects" class="projects-section">
+    <h2 class="subtxt projects-title">Projects</h2>
+
+    <div class="projects">
+        <div class="project-card">
+            <img src="images/ILS_website.jfif" alt="Project 1 screenshot" class="project-img">
+            <h3 class="project-title">Project 1 - I Learn and I Share Website</h3>
+            <p class="project-desc">A website for our Final ILS activity which is a collaborated activity of all my subjects in shs. This showcases our group's awards, pictures, members, and activities.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="images/GoSafe.png" alt="Project 2 screenshot" class="project-img">
+            <h3 class="project-title">Project 2 - GoSafe App</h3>
+            <p class="project-desc">An emergency app specifically designed for STI Global. This was our Final requirement for Mobile app development.</p>
+        </div>
+    </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="subtxt contact-title">Contact Me</h2>
+        <div class="contact-card">
+            <h3 class="subtxt" style="font-size:22px; color:#000;">You can reach me at:</h3>
+            <p class="contact-item">📧 <a href="">bacallamateo11@gmail.com</a></p>
+            <p class="contact-item">📱 <a href="">+63 949 678 5542</a></p>
+            <p class="contact-item">🌐 <a href="https://www.facebook.com/mateo.bacalla">Mateo Bacalla</a></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p class="footer-text">&copy; 2026 Mateo Angelo H. Bacalla. All rights reserved. Designed with HTML and CSS</p>
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav a');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('data-section') === id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-100px 0px -60% 0px', // top offset for sticky header, bottom trims late trigger
+            threshold: 0
+        });
+
+        sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
